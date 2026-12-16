@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#244e43">
+<meta name="description" content="ROAMORA — thoughtful travel inspiration, destination guides and a personalised trip planner.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23ed704e'/%3E%3Ctext x='50' y='68' font-size='60' text-anchor='middle' fill='white'%3E✦%3C/text%3E%3C/svg%3E">
+<title>ROAMORA | Discover Beyond</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f7f4ef; --dark:#202923; --green:#244e43;
+  --orange:#ed704e; --muted:#737970; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+button,a{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1400px,92%);margin:auto}
+.serif{font-family:'Playfair Display',serif}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;color:var(--orange);font-size:12px;font-weight:800}
+
+/* Custom cursor */
+.cursor,.cursor-ring{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor{width:7px;height:7px;background:var(--orange)}
+.cursor-ring{width:36px;height:36px;border:1px solid var(--orange);transition:width .25s,height .25s}
+.cursor-ring.hover{width:75px;height:75px;background:#ed704e19}
+@media(pointer:coarse){.cursor,.cursor-ring{display:none}}
+
+/* Navbar */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:18px 0;transition:.35s}
+nav.scrolled{background:#f7f4eff0;backdrop-filter:blur(16px);box-shadow:0 5px 25px #0000000c;padding:10px 0}
+.nav-inner{width:94%;max-width:1450px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.logo{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo-icon{width:42px;height:42px;border-radius:50%;background:var(--orange);color:white;display:grid;place-items:center;font-size:22px}
+.nav-links{display:flex;align-items:center;gap:clamp(15px,2.5vw,35px)}
+.nav-links a{font-size:14px;font-weight:700;color:#515a53;position:relative;padding:10px 0}
+.nav-links a:after{content:"";position:absolute;bottom:3px;left:0;width:0;height:2px;background:var(--orange);transition:.3s}
+.nav-links a:hover:after{width:100%}
+.btn{border:0;border-radius:50px;background:var(--dark);color:white;padding:16px 26px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:10px;transition:.3s}
+.btn:hover{background:var(--orange);transform:translateY(-5px);box-shadow:0 12px 25px #ed704e44}
+.btn-light{background:white;color:var(--dark);border:1px solid #ddd}
+.menu{display:none;background:none;border:0;font-size:27px}
+
+/* Hero */
+.hero{min-height:850px;display:flex;align-items:center;padding:145px 0 85px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#20292308 1px,transparent 1px),linear-gradient(90deg,#20292308 1px,transparent 1px);background-size:55px 55px;mask-image:linear-gradient(#000,transparent)}
+.orbit{position:absolute;width:500px;height:500px;border:1px solid #ed704e38;border-radius:50%;right:-90px;top:10%;animation:rotate 25s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ed704e2b;border-radius:50%;inset:60px}
+.orbit:after{inset:120px}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:5%}
+.hero h1{font:600 clamp(65px,8vw,120px)/.95 'Playfair Display',serif;letter-spacing:-5px;margin:25px 0}
+.hero h1 em{color:var(--orange);font-weight:500}
+.hero-copy{max-width:510px;color:var(--muted);font-size:17px;line-height:1.9}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero-image{height:560px;position:relative}
+.hero-image img{width:100%;height:100%;object-fit:cover;border-radius:48% 48% 12px 12px;transform:rotate(2deg);box-shadow:0 30px 60px #0002;transition:1s}
+.hero-image:hover img{transform:rotate(0) scale(1.04)}
+.photo-label{position:absolute;bottom:12%;left:-30px;background:white;padding:20px 25px;border-radius:12px;box-shadow:0 15px 40px #0002;animation:float 4s ease-in-out infinite}
+.photo-label strong{display:block;font:600 23px 'Playfair Display',serif}
+@keyframes float{50%{transform:translateY(-13px)}}
+.stamp{position:absolute;right:-15px;top:5%;border:1px solid var(--orange);color:var(--orange);width:110px;height:110px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:11px;letter-spacing:2px;background:var(--bg);animation:rotate 20s linear infinite}
+
+/* Sections */
+section{padding:105px 0}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:40px}
+.section-title h2{font:600 clamp(40px,5vw,68px)/1.1 'Playfair Display',serif;margin-top:12px}
+.section-title p{max-width:380px;line-height:1.8;color:var(--muted)}
+.stats{background:var(--green);color:white;padding:35px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:10px 25px;border-right:1px solid #ffffff33}
+.stat:first-child{padding-left:0}
+.stat:last-child{border:0}
+.stat strong{font:600 42px 'Playfair Display',serif;display:block}
+.stat span{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#ffffffad}
+
+/* Cards */
+.destinations{background:#f0ece5}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.card{background:white;border-radius:16px;overflow:hidden;transform-style:preserve-3d;transition:box-shadow .3s}
+.card:hover{box-shadow:0 25px 55px #0002}
+.card-image{height:290px;overflow:hidden;position:relative}
+.card-image img{width:100%;height:100%;object-fit:cover;transition:1s}
+.card:hover img{transform:scale(1.1)}
+.card-body{padding:25px}
+.card-meta{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.card h3{font:600 31px 'Playfair Display',serif;margin:12px 0}
+.card p{color:var(--muted);font-size:14px;line-height:1.8}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ddd;margin-top:20px;padding-top:17px;font-size:13px;font-weight:700}
+.card-bottom button{border:0;background:#eee9e1;border-radius:50%;width:40px;height:40px;font-size:19px;transition:.3s}
+.card-bottom button:hover{background:var(--orange);color:white;transform:rotate(45deg)}
+
+/* Story */
+.story{background:var(--green);color:white}
+.story-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:9%;align-items:center}
+.story h2{font:500 clamp(45px,6vw,80px)/1.1 'Playfair Display',serif;margin-top:20px}
+.story h2 em{color:#f4a58e}
+.story p{font-size:17px;line-height:2;color:#ffffffbd}
+.quote{font:500 32px 'Playfair Display',serif;border-left:2px solid var(--orange);padding-left:25px;margin-top:30px}
+
+/* Planner */
+.planner{background:#eee9e0}
+.planner-grid{display:grid;grid-template-columns:1fr .9fr;gap:25px}
+.form-box,.result-box{background:white;border-radius:17px;padding:32px}
+.form-box h3,.result-box h3{font:600 32px 'Playfair Display',serif;margin-bottom:8px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}
+.field{display:grid;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.field input,.field select,.field textarea{width:100%;padding:14px;border:1px solid #ddd;border-radius:9px;background:#faf9f7;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ed704e20}
+.field textarea{min-height:80px}
+.interests{display:flex;gap:8px;flex-wrap:wrap}
+.interests label{border:1px solid #ddd;border-radius:30px;padding:10px 13px;cursor:pointer;font-size:12px}
+.interests input{width:auto}
+.result-box{background:var(--green);color:white;min-height:450px}
+.result-box p{line-height:1.8;color:#ffffffc2}
+.day{border-top:1px solid #ffffff44;padding:18px 0}
+.day h4{font:600 23px 'Playfair Display',serif;color:#f4a58e;margin-bottom:8px}
+.day p{font-size:14px;margin:5px 0}
+#itinerary{max-height:650px;overflow:auto}
+
+/* Chat */
+.chat-fab{position:fixed;right:25px;bottom:25px;width:65px;height:65px;border:0;border-radius:50%;background:var(--orange);color:white;font-size:25px;z-index:1500;box-shadow:0 10px 30px #ed704e66;animation:pulse 2.5s infinite}
+@keyframes pulse{50%{box-shadow:0 10px 30px #ed704e66,0 0 0 13px #ed704e20}}
+.chat{position:fixed;right:20px;bottom:105px;width:min(420px,calc(100% - 25px));height:min(600px,calc(100vh - 130px));background:white;border-radius:18px;box-shadow:0 20px 70px #0003;z-index:1600;display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(20px);transition:.3s}
+.chat.open{opacity:1;visibility:visible;transform:none}
+.chat-header{background:var(--green);color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.chat-header h3{font:600 24px 'Playfair Display',serif}
+.chat-header button{border:0;background:#ffffff22;color:white;border-radius:50%;width:35px;height:35px;font-size:20px}
+.chat-messages{padding:16px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.bubble{padding:12px 14px;border-radius:13px;max-width:88%;font-size:13px;line-height:1.7;white-space:pre-wrap;animation:appear .3s}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bot{background:#f0eee8;align-self:flex-start}
+.user{background:var(--green);color:white;align-self:flex-end}
+.chat-suggestions{display:flex;gap:6px;padding:0 12px 10px;overflow:auto}
+.chat-suggestions button{border:1px solid #ddd;background:white;border-radius:30px;padding:8px 10px;font-size:11px;white-space:nowrap}
+.chat-form{display:flex;padding:12px;border-top:1px solid #ddd;gap:8px}
+.chat-form input{flex:1;min-width:0;border:1px solid #ddd;border-radius:30px;padding:12px}
+.chat-form button{border:0;background:var(--orange);color:white;width:45px;border-radius:50%}
+
+/* Footer and reveals */
+footer{background:#19211c;color:white;padding:65px 0 25px}
+footer h2{font:600 42px 'Playfair Display',serif;margin:15px 0}
+footer p{color:#ffffff9c;line-height:1.8;max-width:400px}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+footer a{display:block;color:#ffffffad;margin:12px 0}
+.copyright{border-top:1px solid #ffffff2b;margin-top:40px;padding-top:20px;color:#ffffff77;font-size:12px}
+.reveal{opacity:0;transform:translateY(35px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{opacity:1;transform:none}
+
+/* ROAMORA upgrades */
+:root{--bg:#f7f4ef;--dark:#202923;--green:#244e43;--orange:#ed704e;--muted:#737970;--white:#fff}
+html{scroll-padding-top:105px}
+nav{padding:22px 0}
+.logo{font-size:25px;letter-spacing:1.5px}
+.logo-icon{width:48px;height:48px;font-size:25px;box-shadow:0 8px 24px #ed704e55}
+.nav-links a{font-size:15px}
+.nav-plan{font-size:15px;padding:17px 29px}
+.hero{min-height:900px}
+.hero-copy{font-size:18px}
+.hero-image{height:600px}
+.hero-image img{filter:saturate(.9)}
+.hero-image:after{content:"";position:absolute;inset:0;border-radius:48% 48% 12px 12px;pointer-events:none;background:linear-gradient(145deg,transparent 55%,#20292322)}
+.section-title p{font-size:16px}
+.card-body{padding:29px}
+.card h3{font-size:34px}
+.card p{font-size:15px}
+.stat strong{font-size:48px}
+.btn{font-size:15px}
+.field label{font-size:13px}
+.field input,.field select,.field textarea{font-size:15px;padding:16px}
+.chat-fab{width:72px;height:72px;font-size:28px}
+.chat{width:min(450px,calc(100% - 25px))}
+.bubble{font-size:14px}
+#scrollProgress{position:fixed;left:0;top:0;height:4px;width:0;background:var(--orange);z-index:2000;box-shadow:0 0 12px #ed704e88}
+.hero-glow{position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,#ed704e18,transparent 68%);right:20%;top:22%;pointer-events:none;animation:glowPulse 7s ease-in-out infinite}
+@keyframes glowPulse{50%{transform:scale(1.22);opacity:.55}}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;border:1px solid #244e4322;padding:11px 16px;border-radius:40px;background:#ffffff80}
+.hero-kicker span{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px #ed704e20}
+.marquee{overflow:hidden;background:var(--orange);color:white;padding:17px 0;white-space:nowrap}
+.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.marquee span{font:600 20px 'Playfair Display',serif;letter-spacing:1px;padding:0 28px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.experiences{background:#fff}
+.experience-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.experience{min-height:245px;border-radius:16px;padding:25px;color:white;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:var(--green);isolation:isolate;transition:.45s}
+.experience:nth-child(2){background:#a65c42}.experience:nth-child(3){background:#5b6b58}.experience:nth-child(4){background:#394c67}
+.experience:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,#ffffff38,transparent 45%);z-index:-1}
+.experience:hover{transform:translateY(-10px) scale(1.015);box-shadow:0 22px 45px #0002}
+.experience .emoji{font-size:42px}.experience h3{font:600 28px 'Playfair Display',serif}.experience p{font-size:14px;line-height:1.7;color:#ffffffd4}
+.destination-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 28px}
+.destination-tools input,.destination-tools select{padding:14px 17px;border:1px solid #d9d3ca;border-radius:40px;background:#fff;min-width:190px;outline:none}
+.destination-tools input:focus,.destination-tools select:focus{border-color:var(--orange);box-shadow:0 0 0 4px #ed704e1c}
+.card-bottom button{cursor:pointer}
+.detail-modal{position:fixed;inset:0;background:#101713c9;backdrop-filter:blur(10px);z-index:1800;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.3s}
+.detail-modal.open{opacity:1;visibility:visible}
+.detail-panel{width:min(850px,100%);max-height:90vh;overflow:auto;background:var(--bg);border-radius:22px;transform:translateY(25px) scale(.98);transition:.35s;position:relative}
+.detail-modal.open .detail-panel{transform:none}
+.detail-cover{height:330px;position:relative}
+.detail-cover img{width:100%;height:100%;object-fit:cover;border-radius:22px 22px 0 0}
+.detail-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#1118)}
+.detail-close{position:absolute;right:18px;top:18px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#202923;font-size:25px}
+.detail-content{padding:30px}
+.detail-content h2{font:600 48px 'Playfair Display',serif;margin:8px 0 12px}
+.detail-content p{line-height:1.8;color:var(--muted)}
+.detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.detail-mini{background:white;padding:20px;border-radius:14px}
+.detail-mini h4{font:600 21px 'Playfair Display',serif;margin-bottom:10px}
+.detail-mini ul{padding-left:18px;color:var(--muted);line-height:1.9;font-size:14px}
+.chat-context{padding:9px 14px;background:#f7f4ef;color:#59645b;font-size:12px;border-bottom:1px solid #eee}
+.empty-state{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);background:#fff;border-radius:15px}
+.story-grid{gap:7%}
+.story p{font-size:18px}
+.footer-grid{grid-template-columns:1.2fr .8fr 1fr}
+@media(max-width:900px){.experience-grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:auto}.hero-image{height:490px}}
+@media(max-width:760px){
+ nav{padding:12px 0}.logo{font-size:21px}.logo-icon{width:40px;height:40px}
+ .nav-plan{display:none}.nav-links{display:none}
+ .hero{padding:120px 0 70px}.hero h1{font-size:clamp(58px,15vw,86px);letter-spacing:-3px}
+ .hero-image{height:420px;margin:25px 12px 0}
+ .photo-label{left:-10px;padding:15px}.stamp{right:-8px;width:88px;height:88px}
+ section{padding:75px 0}.stats-grid{grid-template-columns:repeat(2,1fr);gap:18px}.stat{border:0;padding:10px}
+ .cards{grid-template-columns:1fr}.card-image{height:260px}
+ .experience-grid{grid-template-columns:1fr 1fr}.experience{min-height:210px;padding:18px}
+ .planner-grid{grid-template-columns:1fr}.form-box,.result-box{padding:22px}
+ .fields{grid-template-columns:1fr}.field.full{grid-column:auto}
+ .detail-cover{height:230px}.detail-content{padding:22px}.detail-content h2{font-size:36px}
+ .detail-columns{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr;gap:25px}
+ .section-title{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* MULTI-PAGE ADDITIONS — original ROAMORA palette, typography and effects retained */
+.page-view{display:none;min-height:60vh;animation:pageArrive .65s cubic-bezier(.2,.7,.2,1) both}
+.page-view.active{display:block}
+@keyframes pageArrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.nav-links a.active:after,.nav-links a:hover:after{width:100%}
+.nav-links a.active{color:var(--orange)}
+.page-hero{padding:150px 0 65px;background:linear-gradient(135deg,#f7f4ef,#eee9e0);position:relative;overflow:hidden}
+.page-hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ed704e38;border-radius:50%;right:-95px;top:25px;box-shadow:0 0 0 35px #ed704e09,0 0 0 75px #ed704e06;pointer-events:none}
+.page-hero h1{font:600 clamp(52px,7vw,88px)/1 'Playfair Display',serif;letter-spacing:-3px;margin:18px 0}
+.page-hero h1 em{color:var(--orange);font-weight:500}
+.page-hero p{max-width:680px;color:var(--muted);font-size:17px;line-height:1.9}
+.long-content{padding:85px 0}
+.long-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.long-card{background:#fff;border-radius:16px;padding:29px;box-shadow:0 12px 35px #00000008;transition:.35s}
+.long-card:hover{transform:translateY(-8px);box-shadow:0 22px 45px #00000014}
+.long-card .num{font:600 43px 'Playfair Display',serif;color:var(--orange)}
+.long-card h3{font:600 27px 'Playfair Display',serif;margin:10px 0}
+.long-card p{color:var(--muted);line-height:1.85;font-size:15px}
+.long-photo-row{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:16px;margin-top:38px}
+.long-photo-row img{width:100%;height:270px;object-fit:cover;border-radius:15px;transition:.55s}
+.long-photo-row img:hover{transform:scale(1.025)}
+.page-cta{background:var(--green);color:#fff;border-radius:20px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:45px}
+.page-cta h3{font:600 34px 'Playfair Display',serif;margin-bottom:8px}
+.page-cta p{color:#ffffffbd;line-height:1.8}
+.page-cta .btn{background:var(--orange)}
+@media(max-width:760px){.page-hero{padding:125px 0 48px}.page-hero h1{letter-spacing:-2px}.long-grid{grid-template-columns:1fr}.long-photo-row{grid-template-columns:1fr 1fr}.long-photo-row img:first-child{grid-column:1/-1}.page-cta{align-items:flex-start;flex-direction:column;padding:26px}}
+
+</style>
+</head>
+<body>
+<div id="scrollProgress"></div><div class="cursor"></div><div class="cursor-ring"></div>
+<nav id="nav"><div class="nav-inner">
+<a class="logo" href="#home"><span class="logo-icon">✦</span> ROAMORA</a>
+<div class="nav-links" id="links">
+<a href="#home">Home</a><a href="#destinations">Destinations</a><a href="#experiences">Experiences</a><a href="#about">Our story</a><a href="#planner">Trip planner</a>
+</div>
+<a class="btn nav-plan" href="#planner">Plan my trip ↗</a>
+<button class="menu" id="menu">☰</button>
+</div></nav>
+
+<div class="page-view active" id="page-home" data-page="home"><header class="hero" id="home"><div class="orbit"></div><div class="hero-glow"></div><div class="wrap hero-grid">
+<div>
+<div class="eyebrow reveal hero-kicker"><span></span> For the curious traveller</div>
+<h1 class="reveal">Travel<br><em>beyond</em><br>the usual.</h1>
+<p class="hero-copy reveal">Discover places, hidden corners and local moments that make a journey unforgettable. Your next great story starts here.</p>
+<div class="hero-actions reveal"><a class="btn" href="#destinations">Explore places ↗</a><a class="btn btn-light" href="#planner">Build my itinerary</a></div>
+</div>
+<div class="hero-image reveal">
+<img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=85" alt="Italian coastal village">
+<div class="photo-label"><small>THE ART OF SLOW TRAVEL</small><strong>Find your elsewhere.</strong></div>
+<div class="stamp">GO SLOW<br>SEE MORE<br>✳ EXPLORE</div>
+</div></div></header>
+
+<div class="stats"><div class="wrap stats-grid">
+<div class="stat"><strong>24+</strong><span>Curated places</span></div>
+<div class="stat"><strong>68+</strong><span>Local stories</span></div>
+<div class="stat"><strong>12</strong><span>Travel themes</span></div>
+<div class="stat"><strong>100%</strong><span>Curiosity</span></div>
+</div></div>
+
+
+<section class="long-content"><div class="wrap">
+ <div class="section-title reveal"><div><div class="eyebrow">A little inspiration</div><h2>Every journey<br>begins somewhere.</h2></div><p>Travel is more than reaching a place. It is the anticipation, the people you meet, the flavours you remember and the unexpected turns that become your favourite stories.</p></div>
+ <div class="long-grid">
+  <article class="long-card reveal"><div class="num">01</div><h3>Find a new perspective</h3><p>Choose a place that makes you curious. It could be a historic old town, a quiet lake, a busy food street or a landscape you have only seen in photographs.</p></article>
+  <article class="long-card reveal"><div class="num">02</div><h3>Make space to explore</h3><p>Keep a little room in your plan for local recommendations, slow mornings and small discoveries. The best moments often happen between the big attractions.</p></article>
+  <article class="long-card reveal"><div class="num">03</div><h3>Bring the story home</h3><p>Collect memories through conversations, local food, photographs and places that make you see the world differently. Let every trip become its own story.</p></article>
+ </div>
+ <div class="long-photo-row reveal"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85" alt="Mountain lake scenery"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85" alt="Open road landscape"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=85" alt="Mountain and lake"></div>
+ <div class="page-cta reveal"><div><h3>Ready to find your elsewhere?</h3><p>Explore destination guides and start shaping your next journey.</p></div><a class="btn" href="#destinations">Explore destinations ↗</a></div>
+</div></section>
+</div>
+<div class="page-view" id="page-destinations" data-page="destinations"><div class="page-hero"><div class="wrap"><div class="eyebrow">ROAMORA / EXPLORE</div><h1>Find your<br><em>elsewhere.</em></h1><p>Explore destination guides, discover local flavours and find places that match the kind of journey you want to take.</p></div></div><section class="destinations" id="destinations"><div class="wrap">
+<div class="section-title reveal"><div><div class="eyebrow">The world, a little closer</div><h2>Places that stay<br>with you.</h2></div><p>From quiet mountain roads to cities that never sit still. Pick a destination and start exploring.</p></div>
+<div class="destination-tools reveal"><input id="destinationSearch" type="search" placeholder="Search a destination..."><select id="destinationFilter"><option value="all">All experiences</option><option value="India">India</option><option value="Asia">Asia</option><option value="Europe">Europe</option><option value="Africa">Africa</option><option value="Nature">Nature escapes</option></select></div><div class="cards" id="cards"></div>
+</div></section>
+
+<div class="marquee" aria-label="Travel inspiration"><div class="marquee-track">
+<span>✦ FIND YOUR ELSEWHERE</span><span>✦ TAKE THE SCENIC ROUTE</span><span>✦ COLLECT MOMENTS</span><span>✦ TRAVEL WITH CURIOSITY</span><span>✦ FIND YOUR ELSEWHERE</span><span>✦ TAKE THE SCENIC ROUTE</span><span>✦ COLLECT MOMENTS</span><span>✦ TRAVEL WITH CURIOSITY</span>
+</div></div>
+
+
+<section class="long-content"><div class="wrap">
+ <div class="section-title reveal"><div><div class="eyebrow">Find your travel style</div><h2>Choose the journey<br>that feels right.</h2></div><p>Every destination has its own rhythm. Think about the kind of days you want, the time you have and the experiences you want to bring back.</p></div>
+ <div class="long-grid">
+  <article class="long-card reveal"><div class="num">01</div><h3>For culture lovers</h3><p>Explore old neighbourhoods, architecture, museums, local craft markets and community traditions. Leave time to understand the stories behind the landmarks.</p></article>
+  <article class="long-card reveal"><div class="num">02</div><h3>For nature seekers</h3><p>Look for national parks, scenic trails, lakes, coastlines and quiet viewpoints. Check local conditions and follow marked routes and conservation guidance.</p></article>
+  <article class="long-card reveal"><div class="num">03</div><h3>For food explorers</h3><p>Try regional specialities, morning markets, family-run cafés and seasonal dishes. Ask about ingredients and local customs when choosing where to eat.</p></article>
+ </div>
+ <div class="page-cta reveal"><div><h3>Your next destination is waiting.</h3><p>Build a starter itinerary around your destination, travel pace and interests.</p></div><a class="btn" href="#planner">Open trip planner ↗</a></div>
+</div></section>
+</div>
+<div class="page-view" id="page-experiences" data-page="experiences"><div class="page-hero"><div class="wrap"><div class="eyebrow">ROAMORA / EXPERIENCES</div><h1>Travel by<br><em>feeling.</em></h1><p>From food trails and cultural discoveries to open landscapes and slow coastal days, build a journey around what inspires you.</p></div></div><section class="experiences" id="experiences"><div class="wrap">
+<div class="section-title reveal"><div><div class="eyebrow">Choose your kind of escape</div><h2>Travel by feeling.</h2></div><p>Not every journey has to look the same. Follow what inspires you and build a trip around it.</p></div>
+<div class="experience-grid">
+<article class="experience reveal"><div class="emoji">🏔️</div><div><h3>Wild & open</h3><p>Mountain air, scenic trails and wide-open landscapes.</p></div></article>
+<article class="experience reveal"><div class="emoji">🍜</div><div><h3>Food trails</h3><p>Local flavours, market walks and memorable little cafés.</p></div></article>
+<article class="experience reveal"><div class="emoji">🏛️</div><div><h3>Culture & soul</h3><p>Historic streets, art, architecture and living traditions.</p></div></article>
+<article class="experience reveal"><div class="emoji">🌊</div><div><h3>Slow escapes</h3><p>Coastlines, quiet mornings and time to simply be.</p></div></article>
+</div></div></section>
+
+
+<section class="long-content"><div class="wrap">
+ <div class="section-title reveal"><div><div class="eyebrow">Make it your own</div><h2>Experiences worth<br>slowing down for.</h2></div><p>Build your trip around moments, not just checklists. Mix a little discovery with enough time to enjoy where you are.</p></div>
+ <div class="long-grid">
+  <article class="long-card reveal"><div class="num">✦ 01</div><h3>Walk the local streets</h3><p>Explore a neighbourhood on foot where practical. Notice the architecture, small shops, street art and everyday routines that make a place feel unique.</p></article>
+  <article class="long-card reveal"><div class="num">✦ 02</div><h3>Follow the flavours</h3><p>Make room for a local breakfast, a market visit or a regional dish. Food can offer a memorable introduction to a place and its culture.</p></article>
+  <article class="long-card reveal"><div class="num">✦ 03</div><h3>Find the quiet view</h3><p>Balance popular landmarks with a garden, waterfront, viewpoint or peaceful public space. A slower moment can become the highlight of the day.</p></article>
+  <article class="long-card reveal"><div class="num">✦ 04</div><h3>Learn something local</h3><p>Look for museums, workshops, guided walks or cultural experiences led by local people. Choose responsible operators and respect community guidelines.</p></article>
+  <article class="long-card reveal"><div class="num">✦ 05</div><h3>Take the scenic route</h3><p>When time and safety allow, choose a route that lets you enjoy the landscape. Check transport schedules and weather before setting out.</p></article>
+  <article class="long-card reveal"><div class="num">✦ 06</div><h3>Keep a free afternoon</h3><p>Do not fill every hour. An open afternoon gives you room to revisit a favourite place, rest or follow a recommendation you discover along the way.</p></article>
+ </div>
+ <div class="long-photo-row reveal"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85" alt="City skyline"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=85" alt="Coastal view"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=85" alt="Mountain range"></div>
+</div></section>
+</div>
+<div class="page-view" id="page-about" data-page="about"><div class="page-hero"><div class="wrap"><div class="eyebrow">ROAMORA / OUR STORY</div><h1>Less rushing.<br><em>More feeling.</em></h1><p>We want to make travel inspiration feel thoughtful, approachable and full of possibility.</p></div></div><section class="story" id="about"><div class="wrap story-grid">
+<div class="reveal"><div class="eyebrow">A different way to go</div><h2>Less rushing.<br><em>More feeling.</em></h2></div>
+<div class="reveal"><p>The best trips aren't measured by how many landmarks you tick off. They're measured by the tiny café you found by accident, the conversation that changed your afternoon, and the road you almost didn't take.</p><div class="quote">“Go somewhere with an open plan, and come back with a full heart.”</div></div>
+</div></section>
+
+
+<section class="long-content"><div class="wrap">
+ <div class="section-title reveal"><div><div class="eyebrow">What we believe</div><h2>Travel should feel<br>personal.</h2></div><p>ROAMORA is built around a simple idea: useful inspiration, thoughtful planning and the freedom to discover a destination at your own pace.</p></div>
+ <div class="long-grid">
+  <article class="long-card reveal"><div class="num">01</div><h3>Curiosity first</h3><p>Every place has something worth discovering, from famous landmarks to small everyday details that rarely make the front page of a guidebook.</p></article>
+  <article class="long-card reveal"><div class="num">02</div><h3>Respect the place</h3><p>Travel thoughtfully: respect local customs, care for natural spaces, support local businesses and follow guidance from people who know the destination.</p></article>
+  <article class="long-card reveal"><div class="num">03</div><h3>Plan, then wander</h3><p>A good plan gives a journey structure without taking away spontaneity. Use the planner as a starting point and adapt it to real-world conditions.</p></article>
+ </div>
+ <div class="long-photo-row reveal"><img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=1000&q=85" alt="Canal city"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=85" alt="City at dusk"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=85" alt="Mountain landscape"></div>
+</div></section>
+</div>
+<div class="page-view" id="page-planner" data-page="planner"><div class="page-hero"><div class="wrap"><div class="eyebrow">ROAMORA / TRIP PLANNER</div><h1>Make a plan.<br><em>Leave room for magic.</em></h1><p>Share a destination, your travel style and the experiences you enjoy. Create a flexible starter itinerary to shape your next journey.</p></div></div><section class="planner" id="planner"><div class="wrap">
+<div class="section-title reveal"><div><div class="eyebrow">Your trip, your pace</div><h2>Make a plan.<br>Leave room for magic.</h2></div><p>Tell us where you're going and what you love. Get a destination-aware starter itinerary.</p></div>
+<div class="planner-grid">
+<form class="form-box reveal" id="planForm">
+<h3>Trip details</h3><p style="color:#777">Shape your journey with a few details.</p>
+<div class="fields">
+<div class="field full"><label>Destination</label><input id="destination" placeholder="Indore, Goa, Kyoto..." required></div>
+<div class="field"><label>Days</label><select id="days"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>7</option><option>10</option></select></div>
+<div class="field"><label>Travellers</label><select id="people"><option>Solo</option><option selected>2 people</option><option>Family</option><option>Friends</option></select></div>
+<div class="field"><label>Budget</label><select id="budget"><option>Budget</option><option selected>Mid-range</option><option>Comfort</option><option>Luxury</option></select></div>
+<div class="field"><label>Travel pace</label><select id="pace"><option>Relaxed</option><option selected>Balanced</option><option>Packed</option></select></div>
+<div class="field full"><label>Interests</label><div class="interests">
+<label><input type="checkbox" value="Food" checked> Food</label><label><input type="checkbox" value="Culture"> Culture</label><label><input type="checkbox" value="Nature"> Nature</label><label><input type="checkbox" value="Adventure"> Adventure</label><label><input type="checkbox" value="History"> History</label>
+</div></div>
+<div class="field full"><label>Extra requests</label><textarea id="notes" placeholder="Vegetarian food, hidden places, travelling with parents..."></textarea></div>
+<div class="field full"><button class="btn" style="width:100%;justify-content:center">Create my itinerary ↗</button></div>
+</div></form>
+<div class="result-box reveal" id="result"><div id="itinerary">
+<div class="eyebrow" style="color:#f4a58e">Your journey starts here</div><h3 style="margin:12px 0">A trip shaped around you.</h3>
+<p>Enter your destination and preferences. Your personalised starter plan will appear here.</p>
+</div></div>
+</div></div></section>
+
+
+<section class="long-content"><div class="wrap"><div class="long-grid">
+ <article class="long-card reveal"><div class="num">01</div><h3>Start with the essentials</h3><p>Choose your destination, trip length and group type. These details help create a useful first outline.</p></article>
+ <article class="long-card reveal"><div class="num">02</div><h3>Set your travel rhythm</h3><p>Pick a pace that works for you. Leave enough time for meals, transport, rest and unexpected discoveries.</p></article>
+ <article class="long-card reveal"><div class="num">03</div><h3>Keep details flexible</h3><p>Use the itinerary as inspiration. Verify opening hours, transport, local advisories and prices before travelling.</p></article>
+ </div><div class="page-cta reveal"><div><h3>A good plan leaves room for surprises.</h3><p>Your itinerary is a starting point. Adjust it to your dates, local conditions and interests.</p></div><a class="btn" href="#destinations">Browse destinations ↗</a></div></div></section>
+</div>
+<footer><div class="wrap"><div class="footer-grid">
+<div><a class="logo" href="#home"><span class="logo-icon">✦</span> ROAMORA</a><h2>Take the scenic route.</h2><p>Thoughtful travel inspiration for curious people. The world is wide — go meet it.</p></div>
+<div><h3>Explore</h3><a href="#destinations">Destinations</a><a href="#about">Our story</a><a href="#planner">Trip planner</a></div>
+<div><h3>Start exploring</h3><p>Pick a place you've always wanted to see. We'll help you make the first plan.</p><a class="btn btn-light" href="#planner">Plan a journey ↗</a></div>
+</div><div class="copyright">© 2026 ROAMORA Travel Studio · Discover beyond the ordinary.</div></div></footer>
+
+<div class="detail-modal" id="detailModal" aria-hidden="true">
+<div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+<button class="detail-close" id="detailClose" aria-label="Close destination details">×</button>
+<div id="detailBody"></div>
+</div></div>
+<button class="chat-fab" id="chatFab" aria-label="Open travel assistant">✳</button>
+<aside class="chat" id="chat">
+<div class="chat-header"><div><h3>Roamora travel desk</h3><small>Destination travel assistant</small></div><button id="chatClose">×</button></div>
+<div class="chat-messages" id="messages"><div class="bubble bot">Hi! Ask me about a destination. Try “What should I do in Indore?”</div></div>
+<div class="chat-suggestions"><button data-q="What places should I visit?">Top places</button><button data-q="What local food should I try?">Local food</button><button data-q="Give me a one-day itinerary">1-day plan</button></div>
+<form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Ask about a city..." required><button>➤</button></form>
+</aside>
+
+<script>
+// Destination guide data. Add more cities in this object.
+const places={
+ indore:{label:"India · Food & culture",country:"India",region:"India",intro:"Indore is known for its lively food culture, historic markets and Malwa heritage. It is a great base for discovering central India's flavours and nearby heritage.",spots:["Rajwada Palace","Lal Bagh Palace","Kanch Mandir","Sarafa Bazaar","Chappan Dukan","Pipliyapala Regional Park"],food:["Poha-jalebi","Indori bhutte ka kees","Garadu","Sarafa street-food specialities"],transport:"Autos and app-based cabs are useful for getting around. Confirm current fares and routes locally.",tip:"Sarafa Bazaar is especially lively in the evening. Check attraction hours before visiting.",season:"October to March is generally more comfortable for sightseeing.",budget:"A budget-friendly city break is possible; costs depend on hotel, transport and food choices."},
+ goa:{label:"India · Island",country:"India",region:"India",intro:"Goa combines beaches, Portuguese-era heritage, seafood, village life and a relaxed coastal pace.",spots:["Fontainhas, Panaji","Old Goa churches","Chapora Fort area","South Goa beaches","Spice farms","Local village walks"],food:["Goan fish curry rice","Bebinca","Poi bread","Local vegetarian thali"],transport:"Choose your base based on the coast you want to explore. Taxis and local buses are options; verify current routes.",tip:"Respect beach safety flags and local environmental rules.",season:"November to February is popular for pleasant beach weather.",budget:"Costs vary widely by season and location; compare stays before booking."},
+ kyoto:{label:"Japan · Tradition",country:"Japan",region:"Asia",intro:"Kyoto is famous for temples, traditional streets, gardens and seasonal beauty.",spots:["Fushimi Inari Taisha","Kiyomizu-dera","Arashiyama","Nishiki Market","Gion streets","Philosopher's Path"],food:["Yudofu","Matcha sweets","Kyoto-style sushi","Seasonal Japanese dishes"],transport:"Trains and buses are useful. Check current schedules and consider an IC transit card.",tip:"Visit popular places early and respect local residential areas.",season:"Spring and autumn are especially popular for seasonal scenery.",budget:"Plan for transport and accommodation in advance; prices vary by season.",currency:"Japanese yen (JPY)",language:"Japanese"},
+ jaipur:{label:"India · Heritage",country:"India",region:"India",intro:"Jaipur offers historic forts, pink-hued streets, crafts and Rajasthani cuisine.",spots:["Amber Fort","Hawa Mahal","City Palace","Jantar Mantar","Panna Meena ka Kund","Bapu Bazaar"],food:["Dal baati churma","Pyaaz kachori","Ghewar","Rajasthani thali"],transport:"Autos and app-based cabs are convenient. Group nearby sights together to save time.",tip:"Visit outdoor monuments earlier in the day and check current opening times.",season:"October to March is generally pleasant for exploring forts and markets.",budget:"Choose accommodation near your planned sightseeing area to manage transport costs."},
+ mumbai:{label:"India · City life",country:"India",region:"India",intro:"Mumbai is a coastal city with historic architecture, markets, food and a vibrant waterfront.",spots:["Gateway of India","Colaba","Marine Drive","CST area","Bandra","Sanjay Gandhi National Park"],food:["Vada pav","Pav bhaji","Bombay sandwich","Irani café snacks"],transport:"Metro, local trains, buses, autos and app-based cabs serve different areas. Trains can be crowded at peak times.",tip:"Allow extra time for traffic and use trusted transport options.",season:"November to February is often more comfortable for outdoor exploring.",budget:"Stay near a transit connection and group activities by neighbourhood."},
+ delhi:{label:"India · History",country:"India",region:"India",intro:"Delhi brings together monumental history, neighbourhood markets, museums and diverse food.",spots:["Humayun's Tomb","Qutub Minar","Red Fort area","Lodhi Garden","National Museum","Old Delhi"],food:["Chole bhature","Parathas","Chaat","Seasonal sweets"],transport:"The Metro is a useful way to cross the city. Use trusted transport for last-mile journeys.",tip:"Group sights by area and check monument schedules before visiting.",season:"October to March is generally more comfortable for sightseeing.",budget:"The city has a wide range of stay and food options across different budgets."},
+ bali:{label:"Indonesia · Island",country:"Indonesia",region:"Asia",intro:"Bali offers temple culture, rice landscapes, beaches and craft communities.",spots:["Ubud","Tegallalang rice terraces","Uluwatu Temple","Tirta Empul","Local art markets","Coastal sunset"],food:["Nasi campur","Mie goreng","Gado-gado","Tropical fruit"],transport:"Traffic can be slow. Arrange reputable drivers or use local ride-hailing where available.",tip:"Dress respectfully at temples and follow local guidance around ceremonies.",season:"April to October is commonly considered the drier period.",budget:"Transport between areas can add up; choose a base that suits your itinerary."},
+ amalfi:{label:"Italy · Coastal",country:"Italy",region:"Europe",intro:"The Amalfi Coast is known for dramatic coastal scenery, pastel villages, lemon groves and Mediterranean views.",spots:["Positano","Amalfi town","Ravello","Path of the Gods","Atrani","Coastal viewpoints"],food:["Lemon desserts","Seafood pasta","Neapolitan pizza","Local gelato"],transport:"Coastal buses and ferries connect some towns; schedules can change seasonally. Allow extra travel time.",tip:"Wear comfortable shoes for steep lanes and stairs. Check ferry and road updates.",season:"Late spring and early autumn are popular for milder weather.",budget:"Accommodation can be expensive in peak season; compare nearby bases."},
+ marrakech:{label:"Morocco · Markets",country:"Morocco",region:"Africa",intro:"Marrakech is a lively city of souks, gardens, historic courtyards and rich Moroccan craft traditions.",spots:["Jemaa el-Fnaa","Bahia Palace","Majorelle Garden","Koutoubia Mosque area","Medina souks","Saadian Tombs"],food:["Tagine","Couscous","Pastilla","Mint tea"],transport:"Walk within the medina where practical; use licensed taxis for longer journeys and agree on fares beforehand.",tip:"Dress respectfully, ask before photographing people and keep valuables secure in busy markets.",season:"Spring and autumn are generally more comfortable for walking.",budget:"Agree on prices before purchases or rides and compare accommodation locations."},
+ iceland:{label:"Iceland · Nature",country:"Iceland",region:"Europe",intro:"Iceland is known for waterfalls, volcanic landscapes, glaciers, geothermal areas and dramatic coastlines.",spots:["Þingvellir National Park","Geysir geothermal area","Gullfoss waterfall","Reynisfjara area","Skógafoss","Jökulsárlón lagoon"],food:["Skyr","Icelandic lamb dishes","Fresh seafood","Rye bread"],transport:"A rental car or organised tours are common ways to explore beyond Reykjavík. Check road and weather conditions before travel.",tip:"Follow marked paths and local safety notices around waterfalls, coastlines and geothermal areas.",season:"Summer has long daylight; winter offers a different experience but requires careful weather planning.",budget:"Accommodation, food and transport can be costly; plan and compare ahead."}
+};
+const photos=[
+ ["Indore","India · Food & culture","A city of lively bazaars, legendary street food and Malwa heritage.","https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=85","indore"],
+ ["Kyoto","Japan · Tradition","Lantern-lit lanes, quiet gardens and the beauty of old Japan.","https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85","kyoto"],
+ ["Amalfi Coast","Italy · Coastal","Pastel villages, lemon groves and Mediterranean afternoons.","https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=900&q=85","amalfi"],
+ ["Marrakech","Morocco · Markets","A sensory maze of souks, courtyards and spices.","https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&fit=crop&w=900&q=85","marrakech"],
+ ["Iceland","Nordic · Nature","Waterfalls, black-sand shores and otherworldly landscapes.","https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=900&q=85","iceland"],
+ ["Bali","Indonesia · Island","Rice terraces, surf breaks and slow island mornings.","https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85","bali"],
+ ["Jaipur","India · Heritage","Forts, pink streets and the colours of Rajasthan.","https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=900&q=85","jaipur"],
+ ["Goa","India · Coast","Sunny shores, village lanes and relaxed coastal days.","https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=85","goa"],
+ ["Mumbai","India · City life","A city of waterfront walks, markets and iconic energy.","https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=85","mumbai"],
+ ["Delhi","India · History","Monuments, gardens and neighbourhood food trails.","https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=85","delhi"]
+];
+const cards=document.getElementById("cards");
+function renderCards(list=photos){
+ cards.innerHTML="";
+ if(!list.length){cards.innerHTML='<div class="empty-state">No destinations match your search. Try another place or region.</div>';return;}
+ list.forEach((p,i)=>cards.insertAdjacentHTML("beforeend",`
+ <article class="card reveal" data-tilt style="transition-delay:${(i%3)*70}ms">
+ <div class="card-image"><img loading="lazy" src="${p[3]}" alt="${p[0]}"></div>
+ <div class="card-body"><div class="card-meta">${p[1]}</div><h3>${p[0]}</h3><p>${p[2]}</p>
+ <div class="card-bottom"><span>Explore destination</span><button type="button" aria-label="Explore ${p[0]}" onclick="openDestination('${p[4]}')">↗</button></div></div></article>`));
+}
+// Reveal animations
+const revealObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("show");revealObserver.unobserve(entry.target)}});
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+renderCards();
+document.querySelectorAll(".card.reveal").forEach(el=>revealObserver.observe(el));
+function observeNewCards(){document.querySelectorAll(".card.reveal:not(.show)").forEach(el=>revealObserver.observe(el));}
+const searchBox=document.getElementById("destinationSearch"),filterBox=document.getElementById("destinationFilter");
+function filterDestinations(){
+ const term=searchBox.value.trim().toLowerCase(),region=filterBox.value;
+ const filtered=photos.filter(p=>{
+  const byText=(p[0]+" "+p[1]+" "+p[2]).toLowerCase().includes(term);
+  const place=places[p[4]];
+  const byRegion=region==="all"||(region==="Nature"?p[4]==="iceland":place?.region===region);
+  return byText&&byRegion;
+ });
+ renderCards(filtered);observeNewCards();
+}
+searchBox.addEventListener("input",filterDestinations);filterBox.addEventListener("change",filterDestinations);
+
+// Navbar and mobile menu
+const nav=document.getElementById("nav");
+window.addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>40));
+document.getElementById("menu").onclick=()=>document.getElementById("links").classList.toggle("mobile-open");
+const menuStyle=document.createElement("style");
+menuStyle.textContent="@media(max-width:760px){.nav-links.mobile-open{display:flex;position:absolute;top:70px;left:3%;right:3%;background:#f7f4ef;padding:20px;border-radius:14px;flex-direction:column;align-items:flex-start;box-shadow:0 10px 30px #0002}}";
+document.head.appendChild(menuStyle);
+document.querySelectorAll("#links a").forEach(a=>a.addEventListener("click",()=>document.getElementById("links").classList.remove("mobile-open")));
+
+// Cursor follows mouse with a soft delay
+const dot=document.querySelector(".cursor"),ring=document.querySelector(".cursor-ring");
+let mx=0,my=0,rx=0,ry=0;
+window.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+"px";dot.style.top=my+"px"});
+function animateCursor(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(animateCursor)}
+animateCursor();
+document.querySelectorAll("a,button,.card").forEach(el=>{
+ el.addEventListener("mouseenter",()=>ring.classList.add("hover"));
+ el.addEventListener("mouseleave",()=>ring.classList.remove("hover"));
+});
+
+// 3D tilt effect on destination cards
+if(matchMedia("(pointer:fine)").matches){
+ document.querySelectorAll("[data-tilt]").forEach(card=>{
+  card.addEventListener("mousemove",e=>{
+   const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   card.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*6}deg) translateY(-5px)`;
+  });
+  card.addEventListener("mouseleave",()=>card.style.transform="");
+ });
+}
+
+// Destination lookup: match city names first; never let a country name accidentally select the first city.
+let lastChatPlace=null;
+function findPlace(q){
+ const text=q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ const keys=Object.keys(places);
+ const exact=keys.find(name=>new RegExp("\\b"+name+"\\b","i").test(text));
+ if(exact)return {name:exact,data:places[exact]};
+ const aliases={amalfi:"amalfi", "amalfi coast":"amalfi", "the pink city":"jaipur", "bombay":"mumbai"};
+ for(const [alias,key] of Object.entries(aliases)){if(text.includes(alias))return {name:key,data:places[key]};}
+ return null;
+}
+function generalAnswer(q){
+ const lower=q.toLowerCase();
+ let found=findPlace(q);
+ if(!found && lastChatPlace && /^(and |what about |food|places|transport|weather|budget|tips|season|itinerary|tell me more)/i.test(q.trim()))
+   found={name:lastChatPlace,data:places[lastChatPlace]};
+ if(!found){
+  const countries=Object.entries(places).filter(([k,v])=>lower.includes(v.country.toLowerCase()));
+  if(countries.length>1)return `Which city in ${countries[0][1].country} do you mean? I can guide you around ${countries.map(x=>x[0][0].toUpperCase()+x[0].slice(1)).join(", ")}.`;
+  return `I can help with destination guides for ${Object.keys(places).map(x=>x[0].toUpperCase()+x.slice(1)).join(", ")}. Tell me the city name, for example “What should I do in Jaipur?”`;
+ }
+ const {name,data}=found;lastChatPlace=name;
+ if(/food|eat|restaurant|cafe|dish|breakfast|lunch|dinner/.test(lower))
+  return `LOCAL FOOD IN ${name.toUpperCase()}\\n• ${data.food.join("\\n• ")}\\n\\nAsk locally about current opening hours and recommendations.`;
+ if(/transport|bus|train|taxi|metro|around|get around/.test(lower))
+  return `GETTING AROUND ${name.toUpperCase()}\\n${data.transport}`;
+ if(/safe|safety|tip|avoid|careful/.test(lower))
+  return `TRAVEL TIPS FOR ${name.toUpperCase()}\\n${data.tip}`;
+ if(/season|weather|when.*visit|best time/.test(lower))
+  return `WHEN TO VISIT ${name.toUpperCase()}\\n${data.season||"Check the local seasonal forecast before choosing dates."}`;
+ if(/budget|cost|expensive|cheap|price/.test(lower))
+  return `BUDGET NOTES FOR ${name.toUpperCase()}\\n${data.budget||"Costs depend on dates, accommodation and travel style. Compare current prices before booking."}`;
+ if(/currency|money|language|speak/.test(lower))
+  return `${name.toUpperCase()}\\nCurrency: ${data.currency||"Check the current local currency before travel."}\\nLanguage: ${data.language||"The local language varies; learn a few polite local phrases."}`;
+ if(/itinerary|plan|one.day|2.day|three.day|things to do/.test(lower))
+  return `A STARTER DAY IN ${name.toUpperCase()}\\nMorning: ${data.spots[0]} and ${data.spots[1]}.\\nAfternoon: Explore ${data.spots[2]} and ${data.spots[3]}.\\nEvening: Try ${data.food[0]} and enjoy a relaxed neighbourhood walk.\\n\\nAdjust the pace and check opening times locally.`;
+ return `${name.toUpperCase()}, ${data.country}\\n\\n${data.intro}\\n\\nPLACES TO EXPLORE\\n• ${data.spots.join("\\n• ")}\\n\\nLOCAL FOOD\\n• ${data.food.join("\\n• ")}\\n\\nGETTING AROUND\\n${data.transport}\\n\\nBEST TIME\\n${data.season}\\n\\nTRAVEL TIP\\n${data.tip}`;
+}
+
+// Destination detail overlay
+const detailModal=document.getElementById("detailModal");
+function openDestination(key){
+ const data=places[key],photo=photos.find(p=>p[4]===key);
+ if(!data)return;
+ document.getElementById("detailBody").innerHTML=`
+ <div class="detail-cover"><img src="${photo?.[3]||""}" alt="${photo?.[0]||key}"><div class="eyebrow" style="position:absolute;left:28px;bottom:22px;color:white;z-index:1">${data.label||data.country}</div></div>
+ <div class="detail-content"><div class="eyebrow">Destination guide · ${data.country}</div><h2 id="detailTitle">${key[0].toUpperCase()+key.slice(1)}</h2><p>${data.intro}</p>
+ <div class="detail-columns"><div class="detail-mini"><h4>Places to explore</h4><ul>${data.spots.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="detail-mini"><h4>Local flavours</h4><ul>${data.food.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="detail-mini"><h4>Getting around</h4><p>${data.transport}</p></div><div class="detail-mini"><h4>Travel notes</h4><p>${data.season}<br><br>${data.tip}</p></div></div>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn" onclick="useDestination('${key}')">Plan this trip ↗</button><button class="btn btn-light" onclick="askAbout('${key}')">Ask travel desk</button></div></div>`;
+ detailModal.classList.add("open");detailModal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+}
+function closeDestination(){detailModal.classList.remove("open");detailModal.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+function useDestination(key){document.getElementById("destination").value=key[0].toUpperCase()+key.slice(1);closeDestination();roamoraShowPage("planner",true);}
+document.getElementById("detailClose").onclick=closeDestination;
+detailModal.addEventListener("click",e=>{if(e.target===detailModal)closeDestination();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDestination();chat.classList.remove("open");}});
+
+// Chatbot
+const chat=document.getElementById("chat"),messages=document.getElementById("messages"),chatInput=document.getElementById("chatInput");
+document.getElementById("chatFab").onclick=()=>chat.classList.toggle("open");
+document.getElementById("chatClose").onclick=()=>chat.classList.remove("open");
+function bubble(text,type){
+ const div=document.createElement("div");div.className="bubble "+type;div.textContent=text;
+ messages.appendChild(div);messages.scrollTop=messages.scrollHeight;
+}
+function sendChat(q){
+ if(!q.trim())return;
+ bubble(q,"user");chatInput.value="";
+ setTimeout(()=>bubble(generalAnswer(q),"bot"),280);
+}
+document.getElementById("chatForm").addEventListener("submit",e=>{e.preventDefault();sendChat(chatInput.value)});
+document.querySelectorAll(".chat-suggestions button").forEach(b=>b.onclick=()=>sendChat(b.dataset.q));
+function askAbout(place){chat.classList.add("open");sendChat("Tell me about "+place);}
+// Itinerary planner
+document.getElementById("planForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const destination=document.getElementById("destination").value.trim();
+ const days=+document.getElementById("days").value;
+ const budget=document.getElementById("budget").value;
+ const pace=document.getElementById("pace").value;
+ const people=document.getElementById("people").value;
+ const notes=document.getElementById("notes").value;
+ const interests=[...document.querySelectorAll(".interests input:checked")].map(x=>x.value);
+ const found=findPlace(destination);
+ const data=found?.data;
+ const spots=data?.spots||["Explore the main city centre","Visit a major local landmark","Discover a neighbourhood market","Take a local food walk","Explore a quieter area","Keep time for a flexible activity"];
+ const food=data?.food||["Try a popular local speciality","Visit a neighbourhood café","Ask locals about seasonal dishes"];
+  const safeDestination=destination.replace(/[<>&"']/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"}[c]));
+  const paceNote=pace==="Relaxed"?"Keep one main activity each day and leave plenty of rest time.":pace==="Packed"?"Group nearby sights carefully and leave buffer time between stops.":"Balance two main activities with flexible breaks.";
+  const interestNote=interests.length?interests.join(", "):"Explore freely";
+  const budgetNote=budget==="Budget"?"Prioritise public transport, local eateries and free or low-cost sights.":budget==="Comfort"?"Mix comfortable stays with a few special experiences.":budget==="Luxury"?"Compare premium stays and reserve popular experiences ahead.":"Choose options that fit your spending comfort.";
+ let output=`<div class="eyebrow" style="color:#f4a58e">Your ${days}-day journey</div>
+ <h3 style="margin:12px 0">${safeDestination}</h3>
+ <p>${people} · ${budget} budget · ${pace} pace</p><p>${paceNote} ${budgetNote}</p>
+ <p style="margin:14px 0">${data?.intro||"A flexible starter plan for "+destination+". Confirm local details before travelling."}</p>`;
+ for(let i=0;i<days;i++){
+  output+=`<div class="day"><h4>Day ${i+1}</h4>
+  <p><b>Morning:</b> ${spots[(i*2)%spots.length]}</p>
+  <p><b>Afternoon:</b> ${spots[(i*2+1)%spots.length]}</p>
+  <p><b>Food:</b> ${food[i%food.length]}</p></div>`;
+ }
+ output+=`<div class="day"><h4>Travel notes</h4>
+ <p><b>Transport:</b> ${data?.transport||"Check official local transport routes and current fares."}</p>
+ <p><b>Helpful tip:</b> ${data?.tip||"Check attraction timings, local weather and transport before leaving."}</p>
+ <p><b>Your interests:</b> ${interestNote}.</p>
+ <p><b>Extra request:</b> ${notes.replace(/[<>&]/g,"")||"None"}.</p>
+ <p style="font-size:11px;margin-top:15px;color:#ffffff99">This is a destination-aware starter plan, not live AI or live travel information. Verify timings and prices before booking.</p></div>`;
+ document.getElementById("itinerary").innerHTML=output;
+ document.getElementById("result").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+// Scroll progress indicator
+const progress=document.getElementById("scrollProgress");
+window.addEventListener("scroll",()=>{
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ progress.style.width=(max>0?(window.scrollY/max)*100:0)+"%";
+},{passive:true});
+// Close mobile menu after navigation and add subtle button magnetism on pointer devices
+document.querySelectorAll(".btn").forEach(button=>{
+ button.addEventListener("mousemove",e=>{
+  if(!matchMedia("(pointer:fine)").matches)return;
+  const r=button.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+  button.style.transform=`translate(${x*.035}px,${y*.035}px) translateY(-3px)`;
+ });
+ button.addEventListener("mouseleave",()=>button.style.transform="");
+});
+
+// ROAMORA multi-page router: pages stay in this single HTML file, but navigate independently.
+const roamoraPages=["home","destinations","experiences","about","planner"];
+function roamoraShowPage(page,changeHash=true){
+ if(!roamoraPages.includes(page))page="home";
+ document.querySelectorAll(".page-view").forEach(view=>view.classList.toggle("active",view.dataset.page===page));
+ document.querySelectorAll("#links a").forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+page));
+ document.getElementById("links").classList.remove("mobile-open");
+ if(changeHash && location.hash!=="#"+page)history.pushState({page},"","#"+page);
+ window.scrollTo({top:0,behavior:"smooth"});
+ setTimeout(()=>{
+  document.querySelectorAll(".page-view.active .reveal:not(.show)").forEach(el=>revealObserver.observe(el));
+  if(typeof observeNewCards==="function")observeNewCards();
+ },100);
+}
+function roamoraRouteFromHash(){const page=(location.hash||"#home").slice(1).split("/")[0];roamoraShowPage(page,false);}
+document.addEventListener("click",e=>{
+ const link=e.target.closest('a[href^="#"]');
+ if(!link)return;
+ const target=link.getAttribute("href");
+ if(!target || target==="#" || target.startsWith("#detail"))return;
+ const page=target.slice(1).split("/")[0];
+ if(roamoraPages.includes(page)){e.preventDefault();roamoraShowPage(page,true);}
+});
+window.addEventListener("popstate",roamoraRouteFromHash);
+window.addEventListener("hashchange",roamoraRouteFromHash);
+roamoraRouteFromHash();
+
+</script>
+</body>
+</html>
